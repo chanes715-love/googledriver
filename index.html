@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雲端硬碟｜115研習資料</title>
+<meta name="description" content="115研習資料公開唯讀快照">
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#687386;--line:#e2e8f2;--blue:#2563eb;--cyan:#06b6d4;--green:#16a34a;--amber:#f59e0b;--red:#ef4444;--violet:#8b5cf6;--shadow:0 14px 36px rgba(15,35,75,.09);--radius:20px}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;background:radial-gradient(900px 480px at 85% -10%,#dbeafe 0,transparent 60%),var(--bg);color:var(--ink)}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}.shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;padding:26px 18px;background:rgba(255,255,255,.82);backdrop-filter:blur(18px);border-right:1px solid var(--line)}
+.brand{display:flex;gap:12px;align-items:center;padding:4px 8px 24px}.logo{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:900;background:linear-gradient(135deg,#2563eb,#06b6d4 55%,#22c55e);box-shadow:0 10px 22px rgba(37,99,235,.28)}
+.brand b{font-size:19px}.brand small{display:block;color:var(--muted);margin-top:2px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:12px;cursor:pointer;color:#3d4a61;display:flex;justify-content:space-between;gap:8px}.nav button:hover,.nav button.active{background:#eaf1ff;color:#1d4ed8;font-weight:700}.nav span{color:var(--muted);font-size:13px}.side-note{margin-top:24px;padding:14px;border-radius:16px;background:#fff7e6;border:1px solid #fde4ae;color:#7c5410;font-size:13px;line-height:1.6}
+main{padding:28px;max-width:1440px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:20px}h1{font-size:32px;margin:0 0 6px;letter-spacing:-.02em}.sub{color:var(--muted);line-height:1.6}.badge{display:inline-flex;align-items:center;gap:7px;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;padding:8px 12px;border-radius:999px;font-weight:700;white-space:nowrap}.badge i{width:8px;height:8px;border-radius:50%;background:#10b981}
+.hero{display:grid;grid-template-columns:300px 1fr;gap:18px;margin-bottom:18px}.panel{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.capacity{padding:22px;display:flex;gap:18px;align-items:center}.ring{--p:12.19;width:128px;height:128px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--blue) calc(var(--p)*1%),#e5edf9 0);position:relative}.ring:before{content:"";position:absolute;inset:13px;background:#fff;border-radius:50%}.ring div{position:relative;text-align:center}.ring b{font-size:25px}.ring small{display:block;color:var(--muted)}
+.stats{display:grid;gap:8px}.stats div{display:flex;justify-content:space-between;gap:16px}.stats span{color:var(--muted)}.bar{height:10px;background:#e7eef9;border-radius:99px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;width:12.19%;background:linear-gradient(90deg,var(--blue),var(--cyan),var(--green));border-radius:99px}
+.cats{padding:20px}.cats h2,.files-head h2{font-size:18px;margin:0 0 14px}.cat-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}.cat{border:1px solid var(--line);background:#fff;border-radius:16px;padding:15px;text-align:left;cursor:pointer;transition:.18s}.cat:hover,.cat.active{transform:translateY(-2px);border-color:#b9cdf5;box-shadow:0 10px 24px rgba(37,99,235,.12)}.cat .ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:20px;margin-bottom:10px}.cat b{display:block}.cat small{color:var(--muted);line-height:1.5}.mini{height:6px;background:#edf2f8;border-radius:99px;overflow:hidden;margin-top:10px}.mini i{display:block;height:100%}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.search{flex:1;min-width:220px;position:relative}.search input{width:100%;padding:13px 15px 13px 42px;border:1px solid var(--line);border-radius:14px;background:#fff;outline:none}.search input:focus{border-color:#93b4f5;box-shadow:0 0 0 4px #dbeafe}.search:before{content:"⌕";position:absolute;left:15px;top:9px;font-size:22px;color:var(--muted)}
+select,.seg button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 12px;cursor:pointer}.seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:12px;padding:3px}.seg button{border:0;padding:8px 12px}.seg button.active{background:#eaf1ff;color:#1d4ed8;font-weight:700}
+.folder-row{display:flex;gap:8px;overflow:auto;padding:2px 2px 14px}.chip{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;cursor:pointer}.chip.active{background:#172033;color:#fff;border-color:#172033}
+.files-head{display:flex;justify-content:space-between;align-items:center}.files-head p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px}.file{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 6px 18px rgba(15,35,75,.05);display:flex;flex-direction:column;gap:12px;min-height:190px}.file:hover{border-color:#b9cdf5;transform:translateY(-2px);transition:.18s}.thumb{height:76px;border-radius:14px;display:flex;align-items:center;justify-content:space-between;padding:14px;color:#fff;font-weight:900}.thumb span{font-size:30px}.thumb small{background:rgba(255,255,255,.22);padding:4px 8px;border-radius:999px}.file h3{font-size:16px;line-height:1.45;margin:0;word-break:break-word}.meta{color:var(--muted);font-size:13px;line-height:1.65}.open{margin-top:auto;display:flex;justify-content:center;padding:10px;border-radius:12px;background:#eaf1ff;color:#1d4ed8;font-weight:800}.open:hover{background:#dbeafe}
+.list{display:grid;gap:9px}.list .file{min-height:0;display:grid;grid-template-columns:58px minmax(0,1fr) auto;align-items:center}.list .thumb{height:52px;padding:10px}.list .thumb small{display:none}.list .open{margin:0;padding:9px 14px}.empty{padding:48px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #cbd5e1;border-radius:18px}footer{color:var(--muted);font-size:13px;line-height:1.7;padding:24px 2px 6px}
+@media(max-width:1050px){.cat-grid{grid-template-columns:repeat(3,1fr)}.hero{grid-template-columns:1fr}}
+@media(max-width:760px){.shell{display:block}aside{position:static;height:auto;padding:16px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding-bottom:14px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap}.side-note{display:none}main{padding:18px 14px 28px}.top{display:block}.badge{margin-top:12px}h1{font-size:27px}.capacity{align-items:flex-start}.ring{width:104px;height:104px}.cat-grid{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}.file{min-height:176px;padding:13px}.list .file{grid-template-columns:48px minmax(0,1fr)}.list .open{grid-column:2}}
+@media(max-width:460px){.grid{grid-template-columns:1fr}.capacity{display:block}.ring{margin-bottom:16px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside>
+  <div class="brand"><div class="logo">☁</div><div><b>雲端硬碟</b><small>115研習資料</small></div></div>
+  <nav class="nav" id="nav"></nav>
+  <div class="side-note"><b>公開唯讀快照</b><br>只能搜尋、分類與開啟 Drive 檔案；不能上傳、改名、刪除或移動。資料不會自動更新。</div>
+</aside>
+<main>
+  <header class="top"><div><h1>115研習資料</h1><div class="sub">公開唯讀快照 · 快照時間：2026年12月20日 13:57（台北時間）</div></div><div class="badge"><i></i>唯讀瀏覽</div></header>
+
+  <section class="hero">
+    <div class="panel capacity">
+      <div class="ring"><div><b>12.2%</b><small>已使用</small></div></div>
+      <div class="stats">
+        <div><span>總空間</span><b>100 TB</b></div>
+        <div><span>已用</span><b>12.2 TB</b></div>
+        <div><span>剩餘</span><b>87.8 TB</b></div>
+        <div class="bar"><i></i></div>
+      </div>
+    </div>
+    <div class="panel cats"><h2>依類型分類</h2><div class="cat-grid" id="cats"></div></div>
+  </section>
+
+  <div class="toolbar">
+    <label class="search"><input id="q" type="search" placeholder="搜尋檔案名稱或資料夾…"></label>
+    <select id="sort" aria-label="排序">
+      <option value="new">最新修改</option><option value="old">最早修改</option>
+      <option value="name">名稱 A–Z</option><option value="size-desc">大小：大到小</option><option value="size-asc">大小：小到大</option>
+    </select>
+    <div class="seg"><button id="gridBtn" class="active">▦ 格狀</button><button id="listBtn">☰ 清單</button></div>
+  </div>
+  <div class="folder-row" id="folders"></div>
+  <div class="files-head"><h2 id="resultTitle">全部檔案</h2><p id="resultCount"></p></div>
+  <section id="files" class="grid"></section>
+  <footer>本頁為 2026年12月20日建立的公開唯讀快照，共 24 個檔案、11 個資料夾。分類佔比依本快照檔案大小計算；容量為快照當下的帳戶配額。點擊「在 Drive 開啟」後，實際存取權限仍由 Google Drive 的分享設定決定。</footer>
+</main>
+</div>
+<script>
+const FILES=[
+["logo.beam","009杯墊","other","beam",10112,"2026-12-19","19s-UF_FBHSj0-CSt2gmpkiHQUTATlc6R","file"],
+["1160106ai生圖","005提示詞分享","doc","文件",2485,"2026-12-19","136AM3Ta3DbtZ1dNxBFFOMzdHNnohRPv_83ASxGOrAns","doc"],
+["003padletwildcard","004canva使用","doc","文件",3982,"2026-12-16","1lx40ZxkJnPaY3JC7G5UFw2Ge4qUXVc0DrOYLDNrQam4","doc"],
+["02canva編輯圖形","004canva使用","doc","文件",1304,"2026-12-14","1oOg7J89rw_8HK4PAgz2f8W9-AMVPthVMvi4AneQxM-Q","doc"],
+["canva-ai","005提示詞分享","doc","文件",1285,"2026-12-14","1I8kuNE4-8r6iuGi39TmFSxGiyfguMdquG56rYcveyJk","doc"],
+["002單純gemini","005提示詞分享","doc","文件",1024,"2026-12-01","1d9M5Jy2HqP5UoHOBtXu3RPQthoqtotRvNj3u-90fs0Y","doc"],
+["01猜謎提示詞","004canva使用","doc","文件",1024,"2026-11-26","1AIN_9lgB3ttOSHGq-XK_nuOB61q5WqBlt2ywCb1mp7w","doc"],
+["Gemini Spark","005提示詞分享","doc","文件",9840,"2026-11-22","1S-VjMdSEQOwqr32PUDHbQXhS5eGO8wwnOlfMxrm-Gis","doc"],
+["可編輯的pptx 檔案","005提示詞分享","doc","文件",1265,"2026-10-13","1oPxdWa6brb5AW0puF_wvptMI2ub9Opn47M0bsJpUjVg","doc"],
+["115國小國語5上課本PDF_06.pdf","006課本","doc","PDF",17337682,"2026-10-03","18G2nFulxwIlsr6x-TaVV9oP184JM7F8V","file"],
+["01提示詞的基本架構","000程式分享","doc","文件",1024,"2026-09-20","1a021JZEcM4Ul64W0EkpZN7PtxwM5S_ooxyzR-DV8PWs","doc"],
+["翰林國中國文八上課本田園之秋選.pdf","006課本","doc","PDF",3453288,"2026-09-19","1gYZTWDNp4bRnoN2NvbL_cifXdkN-T4bp","file"],
+["翰林國中國文八上課本_下雨天真好.pdf","006課本","doc","PDF",4999844,"2026-09-19","1Htha2-pXjxu_v_skO_uuLTk6gHObMelL","file"],
+["003提示詞","004canva使用","doc","文件",2205,"2026-09-17","1qaTYSHJ4QyNYOeAYgy-o5dnFbzAqZ2UjoeXSYNoPxRM","doc"],
+["九、火燒連環船_Kahoot專用匯入題庫.xlsx","004canva使用","doc","試算表",11146,"2026-09-13","1N_NxS930cm_zqcurolT5dhDlWlRd5gtv","sheet"],
+["數學程式","005提示詞分享","doc","文件",1024,"2026-09-12","1Pdhu6-Ec0nInbcmFpOksO1J2avFy6qd-q5oIJ20NGek","doc"],
+["國小高年級猜謎題庫.xlsx","004canva使用","doc","試算表",13820,"2026-09-12","1ShRzZdAJt_m8opBPOHI3tO1V69nRAwqg","sheet"],
+["spark-L9.pdf","002課文","doc","PDF",343140,"2026-09-12","1N3BnRaMscSv3Egigx_mBT6eLsgBoaCom","file"],
+["課文L9.pdf","006課本","doc","PDF",343140,"2026-09-08","1qLGNQ9Rz3how4Ch2yBYPkYya_FjDbPla","file"],
+["bk.png","007notebooklm人物","image","PNG",24324,"2026-09-05","1GQ4mKqvD1oBUMjdReSHhNV-rFB4sCLIJ","file"],
+["六年五班 功課表.docx","003Line@使用","doc","Word",20443,"2026-08-24","1T51dJzSpWxJNjTtXMw-yJhB62k-ByHHR","doc"],
+["index.html","000程式分享/01聯絡簿","other","HTML",89802,"2026-06-16","1xdmmOHEexqR6I3sbVFBD2OPqnuJpYU5p","file"],
+["chun01.png","007notebooklm人物","image","PNG",4719550,"2026-04-18","1daYWeBO0K_GB2S4Y12sm56W0KrYAFukT","file"],
+["chun.png","007notebooklm人物","image","PNG",227992,"2026-02-27","1Z2LXz3HgFmlF_GrGnAOtiDbA5i0GMVm1","file"]
+].map(a=>({name:a[0],folder:a[1],cat:a[2],kind:a[3],size:a[4],date:a[5],id:a[6],linkType:a[7]}));
+const CATS={
+ all:{label:"全部檔案",icon:"☁",color:"#2563eb",bg:"#eaf1ff"},
+ doc:{label:"文件",icon:"▤",color:"#2563eb",bg:"#eaf1ff"},
+ image:{label:"圖片",icon:"▧",color:"#db2777",bg:"#fce7f3"},
+ video:{label:"影片",icon:"▶",color:"#7c3aed",bg:"#ede9fe"},
+ audio:{label:"音樂",icon:"♫",color:"#ea580c",bg:"#ffedd5"},
+ archive:{label:"壓縮檔",icon:"▦",color:"#ca8a04",bg:"#fef9c3"},
+ other:{label:"其他",icon:"◆",color:"#0891b2",bg:"#cffafe"}
+};
+let activeCat="all",activeFolder="all",view="grid";
+const totalSize=FILES.reduce((s,f)=>s+f.size,0);
+const fmt=n=>n<1024?n+" B":n<1048576?(n/1024).toFixed(1)+" KB":n<1073741824?(n/1048576).toFixed(1)+" MB":(n/1073741824).toFixed(2)+" GB";
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const link=f=>f.linkType==="doc"?`https://docs.google.com/document/d/${f.id}/edit?usp=drivesdk`:f.linkType==="sheet"?`https://docs.google.com/spreadsheets/d/${f.id}/edit?usp=drivesdk`:`https://drive.google.com/file/d/${f.id}/view?usp=drivesdk`;
+function renderNav(){
+ document.querySelector("#nav").innerHTML=Object.entries(CATS).map(([k,c])=>{
+  const n=k==="all"?FILES.length:FILES.filter(f=>f.cat===k).length;
+  return `<button data-cat="${k}" class="${activeCat===k?"active":""}">${c.icon} ${c.label}<span>${n}</span></button>`}).join("");
+ document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;render()});
+}
+function renderCats(){
+ document.querySelector("#cats").innerHTML=Object.entries(CATS).filter(([k])=>k!=="all").map(([k,c])=>{
+  const arr=FILES.filter(f=>f.cat===k),size=arr.reduce((s,f)=>s+f.size,0),pct=totalSize?size/totalSize*100:0;
+  return `<button class="cat ${activeCat===k?"active":""}" data-cat="${k}"><span class="ico" style="background:${c.bg};color:${c.color}">${c.icon}</span><b>${c.label}</b><small>${arr.length} 個 · ${fmt(size)}<br>${pct.toFixed(1)}%</small><span class="mini"><i style="width:${pct}%;background:${c.color}"></i></span></button>`}).join("");
+ document.querySelectorAll(".cat").forEach(b=>b.onclick=()=>{activeCat=activeCat===b.dataset.cat?"all":b.dataset.cat;render()});
+}
+function renderFolders(){
+ const folders=["all",...new Set(FILES.map(f=>f.folder))];
+ document.querySelector("#folders").innerHTML=folders.map(f=>`<button class="chip ${activeFolder===f?"active":""}" data-folder="${esc(f)}">${f==="all"?"全部資料夾":"📁 "+esc(f)}</button>`).join("");
+ document.querySelectorAll("[data-folder]").forEach(b=>b.onclick=()=>{activeFolder=b.dataset.folder;render()});
+}
+function renderFiles(){
+ const q=document.querySelector("#q").value.trim().toLowerCase(),sort=document.querySelector("#sort").value;
+ let arr=FILES.filter(f=>(activeCat==="all"||f.cat===activeCat)&&(activeFolder==="all"||f.folder===activeFolder)&&(!q||(f.name+" "+f.folder).toLowerCase().includes(q)));
+ arr.sort((a,b)=>sort==="name"?a.name.localeCompare(b.name,"zh-Hant"):sort==="size-desc"?b.size-a.size:sort==="size-asc"?a.size-b.size:sort==="old"?a.date.localeCompare(b.date):b.date.localeCompare(a.date));
+ document.querySelector("#resultTitle").textContent=activeFolder!=="all"?activeFolder:CATS[activeCat].label;
+ document.querySelector("#resultCount").textContent=`${arr.length} 個檔案`;
+ const box=document.querySelector("#files");box.className=view;
+ box.innerHTML=arr.length?arr.map(f=>{const c=CATS[f.cat];return `<article class="file">
+   <div class="thumb" style="background:linear-gradient(135deg,${c.color},${c.color}bb)"><span>${c.icon}</span><small>${esc(f.kind)}</small></div>
+   <div><h3>${esc(f.name)}</h3><div class="meta">📁 ${esc(f.folder)}<br>${fmt(f.size)} · ${f.date}</div></div>
+   <a class="open" href="${link(f)}" target="_blank" rel="noopener">在 Drive 開啟 ↗</a></article>`}).join("")
+  :`<div class="empty">找不到符合條件的檔案。</div>`;
+}
+function render(){renderNav();renderCats();renderFolders();renderFiles()}
+document.querySelector("#q").addEventListener("input",renderFiles);
+document.querySelector("#sort").addEventListener("change",renderFiles);
+document.querySelector("#gridBtn").onclick=()=>{view="grid";gridBtn.classList.add("active");listBtn.classList.remove("active");renderFiles()};
+document.querySelector("#listBtn").onclick=()=>{view="list";listBtn.classList.add("active");gridBtn.classList.remove("active");renderFiles()};
+render();
+</script>
+</body>
+</html>
